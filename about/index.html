@@ -35,7 +35,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="/assets/css/style.css?v=1797688350">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797690722">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- Begin Jekyll SEO tag v2.9.0 -->
 <title>About | Qiong Zhang 张琼</title>
@@ -122,6 +122,44 @@ Prior to that, I received my undergraduate degree from the University of Science
 
 </div>
 
+<h2 class="section-heading">Research Interests</h2>
+
+<p>My research aims to <strong>advance AI through statistical thinking</strong>.
+I develop methods for learning from heterogeneous data, with an emphasis on scalability, robustness, and trustworthy inference.
+I also study how AI can advance statistics.
+My current focus is on <strong>tabular foundation models</strong> as a new paradigm for statistical learning.</p>
+
+<h2 class="section-heading">Research Directions</h2>
+
+<h3 id="tabular-foundation-models-and-in-context-learning"><a href="/research/reusable-inference/">Tabular Foundation Models and In-Context Learning →</a></h3>
+
+<p>We study how a single pretrained model can perform statistical inference across a wide range of datasets and tasks.</p>
+
+<dl class="tabular-directions">
+  <dt>Evaluation</dt>
+  <dd>We benchmark tabular foundation models beyond predictive accuracy, focusing on calibration and uncertainty quantification.</dd>
+  <dt>Understanding</dt>
+  <dd>We study how the pretraining distribution and model architecture shape the statistical procedures a model learns in context.</dd>
+  <dt>Applications</dt>
+  <dd>We extend prior-data fitted networks beyond supervised prediction to clustering and sequential decision-making.</dd>
+</dl>
+
+<h3 id="heterogeneous-and-federated-learning"><a href="/research/empirical-likelihood/">Heterogeneous and Federated Learning →</a></h3>
+
+<p>Heterogeneity is ubiquitous in federated learning.
+We developed an <strong>efficient routing method</strong> that turns client heterogeneity into an asset.
+We use empirical likelihood and density ratio modeling to characterize differences in clients’ data distributions.
+The server uses these differences to route each query to the client with the most relevant expertise.
+We extended this idea to decentralized settings, where clients learn to refer queries to one another at inference time.</p>
+
+<h3 id="mixture-models-and-optimal-transport"><a href="/research/mixture-reduction/">Mixture Models and Optimal Transport →</a></h3>
+
+<p>Mixture models provide a flexible way to capture heterogeneity, but a large number of components can make them computationally expensive.
+We developed an optimal transport approach to <strong>mixture reduction</strong> that approximates a complex distribution with fewer components.
+We applied this framework to robust distributed estimation of finite mixtures and to compressing 3D Gaussian Splatting models in computer graphics.</p>
+
+<p><a class="about-more-link" href="/research/">Research overview and selected papers&nbsp;→</a></p>
+
 <h2 class="section-heading">Experience</h2>
 
 <ul class="edu-list">
@@ -152,60 +190,11 @@ Prior to that, I received my undergraduate degree from the University of Science
   </li>
 </ul>
 
-<h2 class="section-heading">Research Interests</h2>
-
-<p>I develop statistical methods for learning from information that is <strong>large, heterogeneous, distributed, or available only through learned representations</strong>.
-Across my work, a common question is how to preserve what matters statistically when information is compressed, combined across sources, or reused for new tasks.
-This question currently leads to three connected directions:</p>
-
-<ul>
-  <li><strong>Compress</strong> probabilistic representations while preserving their statistical and geometric structure.</li>
-  <li><strong>Combine</strong> information across heterogeneous clients and populations without averaging away meaningful differences.</li>
-  <li><strong>Reuse</strong> learned priors and statistical procedures across datasets, tasks, and decisions.</li>
-</ul>
-
-<p>Reliability is the common constraint: the resulting methods should remain efficient, robust, and interpretable under heterogeneity, corruption, and distribution shift.</p>
-
-<h2 class="section-heading">Research Directions</h2>
-
-<div class="research-grid">
-
-  <div class="research-card">
-    <div class="research-card-kicker">Compress</div>
-    <div class="research-card-title">Probabilistic representations</div>
-    <div class="research-card-desc">
-      Mixture reduction, optimal transport, distributed estimation, and 3D Gaussian Splatting compaction.
-    </div>
-    <a class="research-card-link" href="/research/mixture-reduction/">Explore compression →</a>
-  </div>
-
-  <div class="research-card">
-    <div class="research-card-kicker">Combine</div>
-    <div class="research-card-title">Heterogeneous sources</div>
-    <div class="research-card-desc">
-      Empirical likelihood, density-ratio modeling, routing, referral, and learning under label noise.
-    </div>
-    <a class="research-card-link" href="/research/empirical-likelihood/">Explore heterogeneous learning →</a>
-  </div>
-
-  <div class="research-card">
-    <div class="research-card-kicker">Reuse</div>
-    <div class="research-card-title">Statistical procedures</div>
-    <div class="research-card-desc">
-      Prior-fitted networks for in-context prediction, evaluation, clustering, and decision-making.
-    </div>
-    <a class="research-card-link" href="/research/reusable-inference/">Explore reusable inference →</a>
-  </div>
-
-</div>
-
-<p><a href="/research/">Read the full research vision and trajectory →</a></p>
-
 </main>
 
 <footer class="site-footer">
   <div class="container">
-    <p>Qiong Zhang | 张琼 &middot; Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction</p>
+    <p>Qiong Zhang | 张琼 <span class="footer-divider" aria-hidden="true">&middot;</span> <span class="footer-vision">Advancing AI through statistical thinking</span></p>
   </div>
 </footer>
 
