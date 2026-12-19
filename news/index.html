@@ -4,15 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>News — Qiong Zhang | 张琼</title>
-  <link rel="stylesheet" href="/assets/css/style.css?v=1792476116">
+  <script>
+    (function () {
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      var preference;
+      try { preference = localStorage.getItem('theme'); } catch (e) {}
+
+      function applyTheme() {
+        var manual = preference === 'dark' || preference === 'light';
+        var dark = manual ? preference === 'dark' : system.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        }
+      }
+
+      applyTheme();
+      system.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', function () {
+        var button = document.getElementById('theme-toggle');
+        applyTheme();
+        button.addEventListener('click', function () {
+          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          try { localStorage.setItem('theme', preference); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797688350">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- Begin Jekyll SEO tag v2.9.0 -->
 <title>News | Qiong Zhang 张琼</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="News" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
-<meta name="twitter:description" property="og:description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
+<meta name="description" content="Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction" />
+<meta name="twitter:description" property="og:description" content="Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction" />
 <link rel="canonical" href="https://sarahqiong.github.io/news/" />
 <meta property="og:url" content="https://sarahqiong.github.io/news/" />
 <meta property="og:site_name" content="Qiong Zhang 张琼" />
@@ -20,7 +51,7 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="News" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI","headline":"News","url":"https://sarahqiong.github.io/news/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction","headline":"News","url":"https://sarahqiong.github.io/news/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -64,45 +95,43 @@
       
         <a href="/assets/cv.pdf" class="cv-link">CV</a>
       
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☀️</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </g>
+        </svg>
+      </button>
     </nav>
   </div>
 </header>
-
-<script>
-(function() {
-  var stored = localStorage.getItem('theme');
-  var html = document.documentElement;
-  if (stored === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-  } else if (stored === 'light') {
-    html.setAttribute('data-theme', 'light');
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var btn = document.getElementById('theme-toggle');
-    function updateIcon() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      btn.textContent = isDark ? '☀️' : '🌙';
-    }
-    updateIcon();
-    btn.addEventListener('click', function() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      var next = isDark ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateIcon();
-    });
-  });
-})();
-</script>
 
 <main class="container page-content">
   <h1 id="news">News</h1>
 
 <ul class="news-list">
+
+<li class="news-item">
+  <span class="news-date">Dec 2026</span>
+  <span class="news-badge news-badge--paper">paper</span>
+  <span class="news-text">
+    
+      Four papers accepted at <em>ICLR 2027</em> — <a href="https://openreview.net/forum?id=xczix7IQA8">Architecture Alignment with Sparse Priors</a>, <a href="https://openreview.net/forum?id=CujR1jaoeS">FedSPM</a>, <a href="https://openreview.net/forum?id=VH0SVELcXH">Verification Mirage</a>, and <a href="https://openreview.net/forum?id=DOImDIPjJh">PFN-TS</a>.
+    
+  </span>
+</li>
+
+<li class="news-item">
+  <span class="news-date">Nov 2026</span>
+  <span class="news-badge news-badge--paper">paper</span>
+  <span class="news-text">
+    
+      <a href="https://doi.org/10.1080/01621459.2026.2763832">TabPFN: One model to rule them all?</a> — Paper accepted at <em>JASA</em>.
+    
+  </span>
+</li>
 
 <li class="news-item">
   <span class="news-date">Oct 2026</span>
@@ -119,7 +148,7 @@
   <span class="news-badge news-badge--paper">paper</span>
   <span class="news-text">
     
-      <a href="https://arxiv.org/abs/2601.21656">TabClustPFN: A prior-data fitted network for tabular data clustering</a> — Paper accepted at <em>NeurIPS 2026</em>.
+      <a href="https://neurips.cc/virtual/2026/poster/150101">TabClustPFN: A prior-data fitted network for tabular data clustering</a> — Paper accepted at <em>NeurIPS 2026</em>.
     
   </span>
 </li>
@@ -129,7 +158,7 @@
   <span class="news-badge news-badge--paper">paper</span>
   <span class="news-text">
     
-      <a href="https://ieeexplore.ieee.org/document/11493577">Forgettable federated linear learning with certified data removal</a> — Paper accepted at <em>IEEE TNNLS</em>.
+      <a href="https://doi.org/10.1109/TNNLS.2026.3683398">Forgettable federated linear learning with certified data unlearning</a> — Paper accepted at <em>IEEE TNNLS</em>.
     
   </span>
 </li>
@@ -139,7 +168,7 @@
   <span class="news-badge news-badge--paper">paper</span>
   <span class="news-text">
     
-      <a href="https://academic.oup.com/jrsssb/advance-article-abstract/doi/10.1093/jrsssb/qkag065/8656099">Byzantine-tolerant distributed learning of finite mixture models</a> — Paper accepted at <em>JRSSB</em>.
+      <a href="https://doi.org/10.1093/jrsssb/qkag065">Byzantine-tolerant distributed learning of finite mixture models</a> — Paper accepted at <em>JRSSB</em>.
     
   </span>
 </li>
@@ -159,7 +188,7 @@
   <span class="news-badge news-badge--paper">paper</span>
   <span class="news-text">
     
-      <a href="https://openreview.net/forum?id=j1QkrVjNVF">Gaussian Herding across Pens: 3DGS compaction via Gaussian mixture reduction</a> — Paper accepted at <em>NeurIPS 2025</em> (spotlight).
+      <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e79574cc3355e831cc276c845605ed72-Abstract-Conference.html">Gaussian Herding across Pens: 3DGS compaction via Gaussian mixture reduction</a> — Paper accepted at <em>NeurIPS 2025</em> (spotlight).
     
   </span>
 </li>
@@ -170,7 +199,7 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>Qiong Zhang | 张琼 &middot; Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI</p>
+    <p>Qiong Zhang | 张琼 &middot; Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction</p>
   </div>
 </footer>
 

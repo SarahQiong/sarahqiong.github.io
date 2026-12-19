@@ -3,24 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research: Mixture Reduction — Qiong Zhang | 张琼</title>
-  <link rel="stylesheet" href="/assets/css/style.css?v=1792476116">
+  <title>Mixture Models and Optimal Transport — Qiong Zhang | 张琼</title>
+  <script>
+    (function () {
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      var preference;
+      try { preference = localStorage.getItem('theme'); } catch (e) {}
+
+      function applyTheme() {
+        var manual = preference === 'dark' || preference === 'light';
+        var dark = manual ? preference === 'dark' : system.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        }
+      }
+
+      applyTheme();
+      system.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', function () {
+        var button = document.getElementById('theme-toggle');
+        applyTheme();
+        button.addEventListener('click', function () {
+          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          try { localStorage.setItem('theme', preference); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797688350">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>Research: Mixture Reduction | Qiong Zhang 张琼</title>
+<title>Mixture Models and Optimal Transport | Qiong Zhang 张琼</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="Research: Mixture Reduction" />
+<meta property="og:title" content="Mixture Models and Optimal Transport" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
-<meta name="twitter:description" property="og:description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
+<meta name="description" content="Using optimal transport to reduce Gaussian mixtures, combine distributed estimates, and simplify 3D scenes." />
+<meta name="twitter:description" property="og:description" content="Using optimal transport to reduce Gaussian mixtures, combine distributed estimates, and simplify 3D scenes." />
 <link rel="canonical" href="https://sarahqiong.github.io/research/mixture-reduction/" />
 <meta property="og:url" content="https://sarahqiong.github.io/research/mixture-reduction/" />
 <meta property="og:site_name" content="Qiong Zhang 张琼" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Research: Mixture Reduction" />
+<meta name="twitter:title" content="Mixture Models and Optimal Transport" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI","headline":"Research: Mixture Reduction","url":"https://sarahqiong.github.io/research/mixture-reduction/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Using optimal transport to reduce Gaussian mixtures, combine distributed estimates, and simplify 3D scenes.","headline":"Mixture Models and Optimal Transport","url":"https://sarahqiong.github.io/research/mixture-reduction/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -64,45 +95,26 @@
       
         <a href="/assets/cv.pdf" class="cv-link">CV</a>
       
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☀️</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </g>
+        </svg>
+      </button>
     </nav>
   </div>
 </header>
 
-<script>
-(function() {
-  var stored = localStorage.getItem('theme');
-  var html = document.documentElement;
-  if (stored === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-  } else if (stored === 'light') {
-    html.setAttribute('data-theme', 'light');
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var btn = document.getElementById('theme-toggle');
-    function updateIcon() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      btn.textContent = isDark ? '☀️' : '🌙';
-    }
-    updateIcon();
-    btn.addEventListener('click', function() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      var next = isDark ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateIcon();
-    });
-  });
-})();
-</script>
-
 <main class="container page-content">
   <p><a href="/research/">← Back to Research</a></p>
 
-<h1 id="mixture-reduction">Mixture Reduction</h1>
+<h1 id="mixture-models-and-optimal-transport">Mixture Models and Optimal Transport</h1>
+
+<p class="research-context">How can a small mixture approximate a much larger one?
+I study this question in distributed estimation and in 3D reconstruction, where each Gaussian represents part of a scene.</p>
 
 <p>Mixture models provide a principled way to capture heterogeneity in data by positing that observations are generated from a combination of latent components.
 A classical example is the Gaussian mixture model, which serves as a flexible proxy for complex distributions.</p>
@@ -110,17 +122,15 @@ A classical example is the Gaussian mixture model, which serves as a flexible pr
 <p>While mixture models are powerful, they can quickly become unwieldy as the number of components grows — in Bayesian filtering, for instance, components can proliferate exponentially with time.
 <strong>Mixture reduction (MR)</strong> seeks to approximate a large mixture with a simpler one that remains faithful to the data-generating structure.</p>
 
-<div style="display:flex; gap:1rem; justify-content:center; margin:1.5rem 0;">
-  <div style="text-align:center;">
-    <img src="/assets/images/eg_original.png" alt="Original mixture" style="width:220px; border-radius:4px; border:1px solid #ddd;" />
+<figure class="research-figure">
+  <div class="figure-pair">
+    <img src="/assets/images/eg_original.png" alt="Original mixture" width="220" />
+    <img src="/assets/images/eg_reduced.png" alt="Reduced mixture" width="220" />
   </div>
-  <div style="text-align:center;">
-    <img src="/assets/images/eg_reduced.png" alt="Reduced mixture" style="width:220px; border-radius:4px; border:1px solid #ddd;" />
-  </div>
-</div>
-<p style="text-align:center; font-size:0.82rem; color:#555; margin-bottom:1.5rem;">
-  <strong>Figure 1:</strong> Two Gaussian mixtures of different orders with similar density functions (solid lines). Dashed lines are component densities.
-</p>
+  <figcaption>
+    <strong>Figure 1:</strong> Two Gaussian mixtures of different orders with similar density functions (solid lines). Dashed lines are component densities.
+  </figcaption>
+</figure>
 
 <h2 id="our-approach-optimal-transport">Our approach: Optimal transport</h2>
 
@@ -128,7 +138,7 @@ A classical example is the Gaussian mixture model, which serves as a flexible pr
 We define the MR estimate as the minimizer of a <em>composite optimal transportation divergence</em> between candidate and original mixtures, and designed an iterative majorization–minimization algorithm that is computationally efficient, comes with provable convergence guarantees, and is flexible enough to trade off running time and statistical accuracy.</p>
 
 <p><strong>Key paper:</strong> Zhang, Q., Zhang, A. G., and Chen, J. (2024). Gaussian Mixture Reduction With Composite Transportation Divergence. <em>IEEE Transactions on Information Theory</em>, 70(7).
-[<a href="https://ieeexplore.ieee.org/document/10275014">Journal</a>]
+[<a href="https://doi.org/10.1109/TIT.2023.3323346">Journal</a>]
 [<a href="https://arxiv.org/abs/2002.08410">arXiv</a>]
 [<a href="https://github.com/SarahQiong/CTDGMR">Code</a>]
 [<a href="/assets/files/slides/GMR.pdf">Slides</a>]</p>
@@ -150,7 +160,7 @@ The resulting estimator is computationally efficient, achieves the optimal conve
 <ul>
   <li>
     <p>Zhang, Q. and Chen, J. (2022). Distributed Learning of Finite Gaussian Mixtures. <em>JMLR</em>, 23(1).
-[<a href="https://jmlr.org/papers/volume23/21-0093/21-0093.pdf">Journal</a>]
+[<a href="https://jmlr.org/papers/v23/21-0093.html">Journal</a>]
 [<a href="https://arxiv.org/abs/2010.10412">arXiv</a>]
 [<a href="https://github.com/SarahQiong/SCGMM">Code</a>]
 [<a href="https://drive.google.com/file/d/1hEelP7Ac84IhRx8rQe0wSum4AKFd4QnY/view?usp=sharing">Talk</a>]
@@ -158,7 +168,7 @@ The resulting estimator is computationally efficient, achieves the optimal conve
   </li>
   <li>
     <p>Zhang, Q., Tan, Y. S., and Chen, J. (2026). Byzantine-Tolerant Distributed Learning of Finite Mixture Models. <em>JRSSB</em>.
-[<a href="https://academic.oup.com/jrsssb/advance-article-abstract/doi/10.1093/jrsssb/qkag065/8656099">Journal</a>]
+[<a href="https://doi.org/10.1093/jrsssb/qkag065">Journal</a>]
 [<a href="https://arxiv.org/abs/2407.13980">arXiv</a>]
 [<a href="https://github.com/SarahQiong/RobustSCGMM">Code</a>]
 [<a href="/assets/files/slides/Byzantine.pdf">Slides</a>]</p>
@@ -178,16 +188,16 @@ We designed a novel cost function with closed-form, low-cost updates and a block
 The result: <strong>up to 90% Gaussian reduction</strong> while outperforming pruning-based methods.</p>
 
 <p><strong>Key paper:</strong> Wang, T., Li, M., Zeng, G., Meng, C., and Zhang, Q. (2025). Gaussian Herding across Pens. <em>NeurIPS 2025 Spotlight</em>.
-[<a href="https://openreview.net/forum?id=j1QkrVjNVF">Paper</a>]
+[<a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e79574cc3355e831cc276c845605ed72-Abstract-Conference.html">Paper</a>]
 [<a href="https://arxiv.org/abs/2506.09534">arXiv</a>]
-[<a href="https://github.com/DrunkenPoet/GHAP">Code</a>]
+[<a href="https://github.com/taowang0105/GHAP">Code</a>]
 [<a href="https://neurips.cc/virtual/2025/poster/116503">Poster</a>]</p>
 
 </main>
 
 <footer class="site-footer">
   <div class="container">
-    <p>Qiong Zhang | 张琼 &middot; Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI</p>
+    <p>Qiong Zhang | 张琼 &middot; Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction</p>
   </div>
 </footer>
 

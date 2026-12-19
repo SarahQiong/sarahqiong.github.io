@@ -4,15 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About — Qiong Zhang | 张琼</title>
-  <link rel="stylesheet" href="/assets/css/style.css?v=1792476116">
+  <script>
+    (function () {
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      var preference;
+      try { preference = localStorage.getItem('theme'); } catch (e) {}
+
+      function applyTheme() {
+        var manual = preference === 'dark' || preference === 'light';
+        var dark = manual ? preference === 'dark' : system.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        }
+      }
+
+      applyTheme();
+      system.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', function () {
+        var button = document.getElementById('theme-toggle');
+        applyTheme();
+        button.addEventListener('click', function () {
+          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          try { localStorage.setItem('theme', preference); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797688350">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- Begin Jekyll SEO tag v2.9.0 -->
 <title>About | Qiong Zhang 张琼</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="About" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
-<meta name="twitter:description" property="og:description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
+<meta name="description" content="Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction" />
+<meta name="twitter:description" property="og:description" content="Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction" />
 <link rel="canonical" href="https://sarahqiong.github.io/about/" />
 <meta property="og:url" content="https://sarahqiong.github.io/about/" />
 <meta property="og:site_name" content="Qiong Zhang 张琼" />
@@ -20,7 +51,7 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="About" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","description":"Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI","headline":"About","name":"Qiong Zhang 张琼","url":"https://sarahqiong.github.io/about/"}</script>
+{"@context":"https://schema.org","@type":"WebSite","description":"Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction","headline":"About","name":"Qiong Zhang 张琼","url":"https://sarahqiong.github.io/about/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -64,50 +95,32 @@
       
         <a href="/assets/cv.pdf" class="cv-link">CV</a>
       
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☀️</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </g>
+        </svg>
+      </button>
     </nav>
   </div>
 </header>
 
-<script>
-(function() {
-  var stored = localStorage.getItem('theme');
-  var html = document.documentElement;
-  if (stored === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-  } else if (stored === 'light') {
-    html.setAttribute('data-theme', 'light');
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var btn = document.getElementById('theme-toggle');
-    function updateIcon() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      btn.textContent = isDark ? '☀️' : '🌙';
-    }
-    updateIcon();
-    btn.addEventListener('click', function() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      var next = isDark ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateIcon();
-    });
-  });
-})();
-</script>
-
 <main class="container page-content">
   <h1 id="about-me">About Me</h1>
 
-<p>Hi! I’m Qiong (pronounced similarly to “Chiong” if that helps!). I grew up in Qinghai Province, on the edge of the Qing-Tibet Plateau. If you’ve heard of it, I’m impressed; if not, that’s usually how this conversation starts. It’s home to spectacular landscapes, Qinghai Lake (the largest lake in China—and yes, it’s a saltwater lake), countless mountains, grasslands, and yaks, and—despite what some people seem to assume—actual people, including me.</p>
+<div class="about-intro">
 
-<p>I am currently an assistant professor in the Division of Computing and Mathematical Sciences at <a href="https://mbzuai.ac.ae/">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)</a>.
+  <p>Hi! I’m Qiong (pronounced similarly to “Chiong” if that helps!). I grew up in Qinghai Province, on the edge of the Qing-Tibet Plateau. If you’ve heard of it, I’m impressed; if not, that’s usually how this conversation starts. It’s home to spectacular landscapes, Qinghai Lake (the largest lake in China—and yes, it’s a saltwater lake), countless mountains, grasslands, and yaks, and—despite what some people seem to assume—actual people, including me.</p>
+
+  <p>I am currently an assistant professor in the Division of Computing and Mathematical Sciences at <a href="https://mbzuai.ac.ae/">Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)</a>.
 Before joining MBZUAI in October 2026, I was an assistant professor in the <a href="https://isbd.ruc.edu.cn/">Institute of Statistics and Big Data</a> at Renmin University of China.
 I completed my graduate studies in the Department of Statistics at the University of British Columbia, where I was fortunate to be advised by Professor <a href="https://scholar.google.com/citations?user=XVr8B-AAAAAJ&amp;hl=en&amp;oi=ao">Jiahua Chen</a>. 
 Prior to that, I received my undergraduate degree from the University of Science and Technology of China.</p>
+
+</div>
 
 <h2 class="section-heading">Experience</h2>
 
@@ -141,54 +154,58 @@ Prior to that, I received my undergraduate degree from the University of Science
 
 <h2 class="section-heading">Research Interests</h2>
 
-<p>My work bridges <strong>statistics</strong> and <strong>machine learning</strong>, with a focus on developing methods that make data a more powerful storyteller.
-I am particularly interested in problems where principled statistical thinking can meaningfully improve modern AI systems.
-My current research explores three interconnected directions:</p>
+<p>I develop statistical methods for learning from information that is <strong>large, heterogeneous, distributed, or available only through learned representations</strong>.
+Across my work, a common question is how to preserve what matters statistically when information is compressed, combined across sources, or reused for new tasks.
+This question currently leads to three connected directions:</p>
 
 <ul>
-  <li><strong>Mixture reduction</strong> — approximating large or growing mixture models with simpler ones, with applications to federated learning and 3D Gaussian Splatting compaction.</li>
-  <li><strong>Empirical likelihood</strong> — modernizing classical EL for intelligent federated learning and learning under noisy labels.</li>
-  <li><strong>Tabular foundation models</strong> — evaluating and extending prior-fitted networks for in-context statistical learning, from supervised prediction to clustering.</li>
+  <li><strong>Compress</strong> probabilistic representations while preserving their statistical and geometric structure.</li>
+  <li><strong>Combine</strong> information across heterogeneous clients and populations without averaging away meaningful differences.</li>
+  <li><strong>Reuse</strong> learned priors and statistical procedures across datasets, tasks, and decisions.</li>
 </ul>
+
+<p>Reliability is the common constraint: the resulting methods should remain efficient, robust, and interpretable under heterogeneity, corruption, and distribution shift.</p>
 
 <h2 class="section-heading">Research Directions</h2>
 
 <div class="research-grid">
 
   <div class="research-card">
-    <div class="research-card-icon">🔀</div>
-    <div class="research-card-title">Mixture Reduction</div>
+    <div class="research-card-kicker">Compress</div>
+    <div class="research-card-title">Probabilistic representations</div>
     <div class="research-card-desc">
-      Applications to federated learning and 3D Gaussian Splatting via optimal transport.
+      Mixture reduction, optimal transport, distributed estimation, and 3D Gaussian Splatting compaction.
     </div>
-    <a class="research-card-link" href="/research/mixture-reduction/">Read more →</a>
+    <a class="research-card-link" href="/research/mixture-reduction/">Explore compression →</a>
   </div>
 
   <div class="research-card">
-    <div class="research-card-icon">📊</div>
-    <div class="research-card-title">Empirical Likelihood in Modern AI</div>
+    <div class="research-card-kicker">Combine</div>
+    <div class="research-card-title">Heterogeneous sources</div>
     <div class="research-card-desc">
-      Shifting federated learning from aggregation to guidance; learning under label noise.
+      Empirical likelihood, density-ratio modeling, routing, referral, and learning under label noise.
     </div>
-    <a class="research-card-link" href="/research/empirical-likelihood/">Read more →</a>
+    <a class="research-card-link" href="/research/empirical-likelihood/">Explore heterogeneous learning →</a>
   </div>
 
   <div class="research-card">
-    <div class="research-card-icon">🗂️</div>
-    <div class="research-card-title">Tabular Foundation Models</div>
+    <div class="research-card-kicker">Reuse</div>
+    <div class="research-card-title">Statistical procedures</div>
     <div class="research-card-desc">
-      In-context statistical learning with prior-fitted networks for prediction and clustering.
+      Prior-fitted networks for in-context prediction, evaluation, clustering, and decision-making.
     </div>
-    <a class="research-card-link" href="/research/tabular-models/">Read more →</a>
+    <a class="research-card-link" href="/research/reusable-inference/">Explore reusable inference →</a>
   </div>
 
 </div>
+
+<p><a href="/research/">Read the full research vision and trajectory →</a></p>
 
 </main>
 
 <footer class="site-footer">
   <div class="container">
-    <p>Qiong Zhang | 张琼 &middot; Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI</p>
+    <p>Qiong Zhang | 张琼 &middot; Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction</p>
   </div>
 </footer>
 

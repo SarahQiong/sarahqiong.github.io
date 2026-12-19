@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabular Foundation Models — Qiong Zhang | 张琼</title>
+  <script>
+    (function () {
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      var preference;
+      try { preference = localStorage.getItem('theme'); } catch (e) {}
+
+      function applyTheme() {
+        var manual = preference === 'dark' || preference === 'light';
+        var dark = manual ? preference === 'dark' : system.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        }
+      }
+
+      applyTheme();
+      system.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', function () {
+        var button = document.getElementById('theme-toggle');
+        applyTheme();
+        button.addEventListener('click', function () {
+          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          try { localStorage.setItem('theme', preference); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797688350">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Tabular Foundation Models | Qiong Zhang 张琼</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Tabular Foundation Models" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="How tabular foundation models learn statistical procedures, where their predictions fail, and how we adapt them to clustering and sequential decisions." />
+<meta name="twitter:description" property="og:description" content="How tabular foundation models learn statistical procedures, where their predictions fail, and how we adapt them to clustering and sequential decisions." />
+<link rel="canonical" href="https://sarahqiong.github.io/research/reusable-inference/" />
+<meta property="og:url" content="https://sarahqiong.github.io/research/reusable-inference/" />
+<meta property="og:site_name" content="Qiong Zhang 张琼" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Tabular Foundation Models" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"How tabular foundation models learn statistical procedures, where their predictions fail, and how we adapt them to clustering and sequential decisions.","headline":"Tabular Foundation Models","url":"https://sarahqiong.github.io/research/reusable-inference/"}</script>
+<!-- End Jekyll SEO tag -->
+
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="site-name" href="/">Qiong Zhang | 张琼</a>
+    <nav class="site-nav">
+      
+        <a href="/"
+           >
+          Home
+        </a>
+      
+        <a href="/about/"
+           >
+          About
+        </a>
+      
+        <a href="/research/"
+           >
+          Research
+        </a>
+      
+        <a href="/publications/"
+           >
+          Publications
+        </a>
+      
+        <a href="/students/"
+           >
+          Students
+        </a>
+      
+        <a href="/teaching/"
+           >
+          Teaching
+        </a>
+      
+      
+        <a href="/assets/cv.pdf" class="cv-link">CV</a>
+      
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </g>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="container page-content">
+  <p><a href="/research/">← Back to Research</a></p>
+
+<h1 id="tabular-foundation-models">Tabular Foundation Models</h1>
+
+<p class="research-context">Suppose you give a pretrained model a table of observations and ask it to predict the outcome for a new row.
+What statistical procedure does it use, and where did that procedure come from?</p>
+
+<p>A <strong>prior-data fitted network (PFN)</strong> learns from many synthetic datasets.
+During pretraining, we generate a dataset, hide some outcomes, and train the network to predict them from the remaining observations.
+By varying the data-generating process, we give the network experience with many different statistical problems.</p>
+
+<p>On a new dataset, the network can use the observed rows as context and predict missing outcomes in a single forward pass.
+From a Bayesian perspective, the distribution of training problems defines a prior, and the network learns to approximate the posterior predictive distribution.
+This gives us a way to study how the training prior and the architecture shape the predictions we see.</p>
+
+<h2 id="how-does-a-model-learn-which-variables-matter">How does a model learn which variables matter?</h2>
+
+<p>In our <em>JASA</em> paper, we studied how well TabPFN adapts to different statistical problems.
+In simulations with 100 independent predictors, TabPFN often predicted more accurately than a tuned LASSO when only 1, 5, or 10 predictors mattered.
+We also explored semi-supervised parameter estimation, prediction under covariate shift, and estimation of heterogeneous treatment effects.</p>
+
+<p>Does the way a transformer represents a table help explain its ability to ignore irrelevant variables?
+We compared a transformer that encodes each row as a single token with one that alternates attention across rows and columns.
+When only one of 20 predictors mattered, the second model came much closer to the Bayes predictor.
+When all 20 mattered, the gap nearly disappeared.</p>
+
+<ul>
+  <li>
+    <p>Zhang, Q.<sup>*</sup>, Tan, Y. S.<sup>*</sup>, Tian, Q.<sup>*</sup>, and Li, P. (2026). TabPFN: One Model to Rule Them All? <em>JASA</em>.
+[<a href="https://doi.org/10.1080/01621459.2026.2763832">Journal</a>]
+[<a href="https://arxiv.org/abs/2505.20003">arXiv</a>]
+[<a href="https://github.com/qinglong-tian/tabpfn_study">Code</a>]</p>
+  </li>
+  <li>
+    <p>Zhao, T.<sup>*</sup>, Zhuang, T.<sup>*</sup>, Duan, S.<sup>*</sup>, Wang, G., Tan, Y. S., and Zhang, Q. (2027). Architecture Alignment With Sparse Priors in Tabular Foundation Models. <em>ICLR 2027</em>.
+[<a href="https://openreview.net/forum?id=xczix7IQA8">Paper</a>]
+[<a href="https://arxiv.org/abs/2609.36883">arXiv</a>]
+[<a href="https://github.com/Tianqi-Zhao/ArchitecturePriorTFMs">Code</a>]</p>
+  </li>
+</ul>
+
+<h2 id="when-can-we-trust-a-prediction">When can we trust a prediction?</h2>
+
+<p>An interval that covers the outcome 90% of the time across a population may miss more often for a particular subgroup.
+In <strong>TabReliBench</strong>, we studied how predictive accuracy relates to calibration and uncertainty across 160 classification datasets and 81 regression datasets.
+Models with similar accuracy can differ in how well their uncertainty estimates hold up.</p>
+
+<p><strong>Repeated measurements</strong> raise another question.
+Suppose we collect 64 readings at each of 12 sites.
+Should we give a model all 768 rows, or average the readings at each site and give it 12 rows?</p>
+
+<p>In our simulations, more rows could improve predictions at the measured sites while increasing error at new inputs.
+For TabPFN-v3, averaging the 64 readings at each site reduced the median mean squared error at new inputs from 0.045 to 0.010.</p>
+
+<figure class="measurement-study">
+  <div class="study-heading">
+    <div>
+      <strong>Prediction error at new inputs</strong>
+      <p>Median mean squared error · Lower is better</p>
+      <noscript>TabPFN-v3</noscript>
+    </div>
+    <label hidden="">Model
+      <select aria-controls="model-results">
+        
+        <option>TabPFN-v3</option>
+        
+        <option>TabPFN-v3.5</option>
+        
+        <option>LimiX-2</option>
+        
+        <option>TabICLv2</option>
+        
+        <option>TabDPT</option>
+        
+        <option>TabFM</option>
+        
+      </select>
+    </label>
+  </div>
+  <div class="study-legend" aria-hidden="true">
+    <span>Separate rows</span><span>Average at each site</span>
+  </div>
+  <div id="model-results" aria-live="polite">
+    
+    
+    <div class="study-series" style="--peak: 0.049">
+      <span class="study-accessible">TabPFN-v3</span>
+      
+      
+      <div class="study-group">
+        <span class="study-count">1<span class="study-accessible"> reading per site</span></span>
+        <span class="study-bar" style="--value: 0.039">
+          <span class="study-accessible">Separate rows</span>0.039
+        </span>
+        <span class="study-bar" style="--value: 0.039">
+          <span class="study-accessible">Average at each site</span>0.039
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">4<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.028">
+          <span class="study-accessible">Separate rows</span>0.028
+        </span>
+        <span class="study-bar" style="--value: 0.031">
+          <span class="study-accessible">Average at each site</span>0.031
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">64<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.045">
+          <span class="study-accessible">Separate rows</span>0.045
+        </span>
+        <span class="study-bar" style="--value: 0.01">
+          <span class="study-accessible">Average at each site</span>0.010
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">256<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.049">
+          <span class="study-accessible">Separate rows</span>0.049
+        </span>
+        <span class="study-bar" style="--value: 0.01">
+          <span class="study-accessible">Average at each site</span>0.010
+        </span>
+      </div>
+      
+    </div>
+    
+    
+    <div class="study-series" style="--peak: 0.274" hidden="">
+      <span class="study-accessible">TabPFN-v3.5</span>
+      
+      
+      <div class="study-group">
+        <span class="study-count">1<span class="study-accessible"> reading per site</span></span>
+        <span class="study-bar" style="--value: 0.107">
+          <span class="study-accessible">Separate rows</span>0.107
+        </span>
+        <span class="study-bar" style="--value: 0.107">
+          <span class="study-accessible">Average at each site</span>0.107
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">4<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.05">
+          <span class="study-accessible">Separate rows</span>0.050
+        </span>
+        <span class="study-bar" style="--value: 0.063">
+          <span class="study-accessible">Average at each site</span>0.063
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">64<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.265">
+          <span class="study-accessible">Separate rows</span>0.265
+        </span>
+        <span class="study-bar" style="--value: 0.044">
+          <span class="study-accessible">Average at each site</span>0.044
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">256<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.274">
+          <span class="study-accessible">Separate rows</span>0.274
+        </span>
+        <span class="study-bar" style="--value: 0.037">
+          <span class="study-accessible">Average at each site</span>0.037
+        </span>
+      </div>
+      
+    </div>
+    
+    
+    <div class="study-series" style="--peak: 0.204" hidden="">
+      <span class="study-accessible">LimiX-2</span>
+      
+      
+      <div class="study-group">
+        <span class="study-count">1<span class="study-accessible"> reading per site</span></span>
+        <span class="study-bar" style="--value: 0.069">
+          <span class="study-accessible">Separate rows</span>0.069
+        </span>
+        <span class="study-bar" style="--value: 0.069">
+          <span class="study-accessible">Average at each site</span>0.069
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">4<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.077">
+          <span class="study-accessible">Separate rows</span>0.077
+        </span>
+        <span class="study-bar" style="--value: 0.053">
+          <span class="study-accessible">Average at each site</span>0.053
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">64<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.204">
+          <span class="study-accessible">Separate rows</span>0.204
+        </span>
+        <span class="study-bar" style="--value: 0.034">
+          <span class="study-accessible">Average at each site</span>0.034
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">256<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.162">
+          <span class="study-accessible">Separate rows</span>0.162
+        </span>
+        <span class="study-bar" style="--value: 0.032">
+          <span class="study-accessible">Average at each site</span>0.032
+        </span>
+      </div>
+      
+    </div>
+    
+    
+    <div class="study-series" style="--peak: 0.136" hidden="">
+      <span class="study-accessible">TabICLv2</span>
+      
+      
+      <div class="study-group">
+        <span class="study-count">1<span class="study-accessible"> reading per site</span></span>
+        <span class="study-bar" style="--value: 0.109">
+          <span class="study-accessible">Separate rows</span>0.109
+        </span>
+        <span class="study-bar" style="--value: 0.109">
+          <span class="study-accessible">Average at each site</span>0.109
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">4<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.105">
+          <span class="study-accessible">Separate rows</span>0.105
+        </span>
+        <span class="study-bar" style="--value: 0.096">
+          <span class="study-accessible">Average at each site</span>0.096
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">64<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.131">
+          <span class="study-accessible">Separate rows</span>0.131
+        </span>
+        <span class="study-bar" style="--value: 0.073">
+          <span class="study-accessible">Average at each site</span>0.073
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">256<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.136">
+          <span class="study-accessible">Separate rows</span>0.136
+        </span>
+        <span class="study-bar" style="--value: 0.075">
+          <span class="study-accessible">Average at each site</span>0.075
+        </span>
+      </div>
+      
+    </div>
+    
+    
+    <div class="study-series" style="--peak: 0.087" hidden="">
+      <span class="study-accessible">TabDPT</span>
+      
+      
+      <div class="study-group">
+        <span class="study-count">1<span class="study-accessible"> reading per site</span></span>
+        <span class="study-bar" style="--value: 0.087">
+          <span class="study-accessible">Separate rows</span>0.087
+        </span>
+        <span class="study-bar" style="--value: 0.087">
+          <span class="study-accessible">Average at each site</span>0.087
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">4<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.047">
+          <span class="study-accessible">Separate rows</span>0.047
+        </span>
+        <span class="study-bar" style="--value: 0.057">
+          <span class="study-accessible">Average at each site</span>0.057
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">64<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.067">
+          <span class="study-accessible">Separate rows</span>0.067
+        </span>
+        <span class="study-bar" style="--value: 0.044">
+          <span class="study-accessible">Average at each site</span>0.044
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">256<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.081">
+          <span class="study-accessible">Separate rows</span>0.081
+        </span>
+        <span class="study-bar" style="--value: 0.045">
+          <span class="study-accessible">Average at each site</span>0.045
+        </span>
+      </div>
+      
+    </div>
+    
+    
+    <div class="study-series" style="--peak: 0.268" hidden="">
+      <span class="study-accessible">TabFM</span>
+      
+      
+      <div class="study-group">
+        <span class="study-count">1<span class="study-accessible"> reading per site</span></span>
+        <span class="study-bar" style="--value: 0.268">
+          <span class="study-accessible">Separate rows</span>0.268
+        </span>
+        <span class="study-bar" style="--value: 0.268">
+          <span class="study-accessible">Average at each site</span>0.268
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">4<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.174">
+          <span class="study-accessible">Separate rows</span>0.174
+        </span>
+        <span class="study-bar" style="--value: 0.233">
+          <span class="study-accessible">Average at each site</span>0.233
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">64<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.16">
+          <span class="study-accessible">Separate rows</span>0.160
+        </span>
+        <span class="study-bar" style="--value: 0.237">
+          <span class="study-accessible">Average at each site</span>0.237
+        </span>
+      </div>
+      
+      
+      <div class="study-group">
+        <span class="study-count">256<span class="study-accessible"> readings per site</span></span>
+        <span class="study-bar" style="--value: 0.169">
+          <span class="study-accessible">Separate rows</span>0.169
+        </span>
+        <span class="study-bar" style="--value: 0.238">
+          <span class="study-accessible">Average at each site</span>0.238
+        </span>
+      </div>
+      
+    </div>
+    
+  </div>
+  <div class="study-axis">Readings per site</div>
+  <figcaption>We simulated six functions at 12 sites with 20 random seeds and a noise standard deviation of 0.15.
+    The vertical scale adjusts to each model.
+    <a href="https://arxiv.org/html/2610.16801v1#A5.T19">Liu et al. (2026), Table 19</a>
+  </figcaption>
+</figure>
+<script>
+  (function () {
+    var chart = document.querySelector('.measurement-study');
+    var select = chart.querySelector('select');
+    var series = chart.querySelectorAll('.study-series');
+    function showModel() {
+      series.forEach(function (panel, index) { panel.hidden = index !== select.selectedIndex; });
+    }
+    select.addEventListener('change', showModel);
+    showModel();
+    select.parentElement.hidden = false;
+  })();
+</script>
+
+<ul>
+  <li>
+    <p>Zhao, T., Guo, J., Tan, Y. S., and Zhang, Q. (2026). TabReliBench: Evaluating Tabular Foundation Models Beyond Predictive Accuracy. <em>Preprint</em>.
+[<a href="https://arxiv.org/abs/2610.13654">arXiv</a>]</p>
+  </li>
+  <li>
+    <p>Liu, Y., Deng, R., Chakraborty, B., Zhang, Q., and Tan, Y. S. (2026). When Repeated Measurements Hurt Tabular Foundation Models. <em>Preprint</em>.
+[<a href="https://arxiv.org/abs/2610.16801">arXiv</a>]
+[<a href="https://github.com/drizmiz/PFN-Repeated-Measurement-Supp">Code and results</a>]</p>
+  </li>
+</ul>
+
+<h2 id="can-we-learn-a-new-statistical-procedure">Can we learn a new statistical procedure?</h2>
+
+<p><strong>Clustering.</strong> When we explore an unfamiliar dataset, we rarely know how many groups to expect.
+We developed <strong>TabClustPFN</strong> to estimate the number of clusters and assign observations to them in a single forward pass.
+During pretraining we vary both the number of clusters and their shapes, and use a training objective that gives the same score if we rename the clusters.</p>
+
+<p><strong>Sequential decisions.</strong> Imagine choosing which of several actions to take, then observing the reward for only the action we chose.
+With <strong>PFN-TS</strong>, we use a prior-data fitted network for Thompson sampling in contextual bandits.
+The model uses the history of actions and rewards to guide the next choice as new observations arrive.</p>
+
+<ul>
+  <li>
+    <p>Zhao, T., Wang, G., Tan, Y. S., and Zhang, Q. (2026). TabClustPFN: A Prior-Fitted Network for Tabular Data Clustering. <em>NeurIPS 2026</em>.
+[<a href="https://neurips.cc/virtual/2026/poster/150101">NeurIPS</a>]
+[<a href="https://arxiv.org/abs/2601.21656">arXiv</a>]
+[<a href="https://github.com/Tianqi-Zhao/TabClustPFN">Code</a>]</p>
+  </li>
+  <li>
+    <p>Tan, Y. S., Ng, K., Deng, R., Loganathan, S., Zhang, Q., and Chakraborty, B. (2027). PFN-TS: Thompson Sampling for Contextual Bandits via Prior-Data Fitted Networks. <em>ICLR 2027</em>.
+[<a href="https://openreview.net/forum?id=DOImDIPjJh">Paper</a>]
+[<a href="https://arxiv.org/abs/2605.10137">arXiv</a>]</p>
+  </li>
+</ul>
+
+<p><a href="/publications/">More publications →</a></p>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Qiong Zhang | 张琼 &middot; Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction</p>
+  </div>
+</footer>
+
+</body>
+</html>

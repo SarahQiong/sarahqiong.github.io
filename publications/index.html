@@ -4,15 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publications — Qiong Zhang | 张琼</title>
-  <link rel="stylesheet" href="/assets/css/style.css?v=1792476116">
+  <script>
+    (function () {
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      var preference;
+      try { preference = localStorage.getItem('theme'); } catch (e) {}
+
+      function applyTheme() {
+        var manual = preference === 'dark' || preference === 'light';
+        var dark = manual ? preference === 'dark' : system.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        }
+      }
+
+      applyTheme();
+      system.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', function () {
+        var button = document.getElementById('theme-toggle');
+        applyTheme();
+        button.addEventListener('click', function () {
+          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          try { localStorage.setItem('theme', preference); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797688350">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- Begin Jekyll SEO tag v2.9.0 -->
 <title>Publications | Qiong Zhang 张琼</title>
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="Publications" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
-<meta name="twitter:description" property="og:description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
+<meta name="description" content="Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction" />
+<meta name="twitter:description" property="og:description" content="Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction" />
 <link rel="canonical" href="https://sarahqiong.github.io/publications/" />
 <meta property="og:url" content="https://sarahqiong.github.io/publications/" />
 <meta property="og:site_name" content="Qiong Zhang 张琼" />
@@ -20,7 +51,7 @@
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Publications" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI","headline":"Publications","url":"https://sarahqiong.github.io/publications/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction","headline":"Publications","url":"https://sarahqiong.github.io/publications/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -64,40 +95,18 @@
       
         <a href="/assets/cv.pdf" class="cv-link">CV</a>
       
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☀️</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </g>
+        </svg>
+      </button>
     </nav>
   </div>
 </header>
-
-<script>
-(function() {
-  var stored = localStorage.getItem('theme');
-  var html = document.documentElement;
-  if (stored === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-  } else if (stored === 'light') {
-    html.setAttribute('data-theme', 'light');
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var btn = document.getElementById('theme-toggle');
-    function updateIcon() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      btn.textContent = isDark ? '☀️' : '🌙';
-    }
-    updateIcon();
-    btn.addEventListener('click', function() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      var next = isDark ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateIcon();
-    });
-  });
-})();
-</script>
 
 <main class="container page-content">
   <h1 id="publications">Publications</h1>
@@ -127,18 +136,115 @@
   <span class="pub-num">1</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://arxiv.org/abs/2601.21656">TabClustPFN: A prior-data fitted network for tabular data clustering</a>
+      <a href="https://openreview.net/forum?id=xczix7IQA8">Architecture alignment with sparse priors in tabular foundation models</a>
+      
+    </div>
+    <div class="pub-authors">Tianqi Zhao<sup>*🎓</sup>, Tianyi Zhuang<sup>*🎓</sup>, Shuo Duan<sup>*🎓</sup>, Guanyang Wang, Yan Shuo Tan<sup>📧</sup>, <strong>Qiong Zhang</strong><sup>📧</sup></div>
+    <div class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em>, 2027</div>
+    
+    <div class="pub-links">
+      <a class="pub-link-badge" href="https://openreview.net/forum?id=xczix7IQA8">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2609.36883">arXiv</a><a class="pub-link-badge" href="https://github.com/Tianqi-Zhao/ArchitecturePriorTFMs">Code</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{zhao2027architecture,
+  title     = {Architecture Alignment with Sparse Priors in Tabular Foundation Models},
+  author    = {Zhao, Tianqi and Zhuang, Tianyi and Duan, Shuo and Wang, Guanyang and Tan, Yan Shuo and Zhang, Qiong},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=xczix7IQA8}
+}
+</pre></details>
+    </div>
+    
+  </div>
+</li>
+
+<li class="pub-item" data-topics="federated-learning|mixture-models">
+  <span class="pub-num">2</span>
+  <div class="pub-body">
+    <div class="pub-title">
+      <a href="https://openreview.net/forum?id=CujR1jaoeS">FedSPM: Routing-enabled federated learning under dual heterogeneity via semiparametric mixture</a>
+      
+    </div>
+    <div class="pub-authors">Zijian Wang<sup>🎓</sup>, Pengfei Li, Guangyu Yang<sup>📧</sup>, <strong>Qiong Zhang</strong><sup>📧</sup></div>
+    <div class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em>, 2027</div>
+    
+    <div class="pub-links">
+      <a class="pub-link-badge" href="https://openreview.net/forum?id=CujR1jaoeS">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2607.04085">arXiv</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{wang2027fedspm,
+  title     = {{FedSPM}: Routing-Enabled Federated Learning under Dual Heterogeneity via Semiparametric Mixture},
+  author    = {Wang, Zijian and Li, Pengfei and Yang, Guangyu and Zhang, Qiong},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=CujR1jaoeS}
+}
+</pre></details>
+    </div>
+    
+  </div>
+</li>
+
+<li class="pub-item" data-topics="deep-learning|computer-vision">
+  <span class="pub-num">3</span>
+  <div class="pub-body">
+    <div class="pub-title">
+      <a href="https://openreview.net/forum?id=VH0SVELcXH">Verification mirage: Mapping and repairing the reliability boundary of self-verification in medical VQA</a>
+      
+    </div>
+    <div class="pub-authors">Ruinan Jin, Beidi Zhao, Myeongkyun Kang, Jiaqi Liu, Behzad Bozorgtabar, <strong>Qiong Zhang</strong>, Xiaoxiao Li</div>
+    <div class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em>, 2027</div>
+    
+    <div class="pub-links">
+      <a class="pub-link-badge" href="https://openreview.net/forum?id=VH0SVELcXH">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2605.10850">arXiv</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{jin2027verification,
+  title     = {Verification Mirage: Mapping and Repairing the Reliability Boundary of Self-Verification in Medical {VQA}},
+  author    = {Jin, Ruinan and Zhao, Beidi and Kang, Myeongkyun and Liu, Jiaqi and Bozorgtabar, Behzad and Zhang, Qiong and Li, Xiaoxiao},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=VH0SVELcXH}
+}
+</pre></details>
+    </div>
+    
+  </div>
+</li>
+
+<li class="pub-item" data-topics="tabular-models">
+  <span class="pub-num">4</span>
+  <div class="pub-body">
+    <div class="pub-title">
+      <a href="https://openreview.net/forum?id=DOImDIPjJh">PFN-TS: Thompson Sampling for contextual bandits via prior-data fitted networks</a>
+      
+    </div>
+    <div class="pub-authors">Yan Shuo Tan, Kenyon Ng, Ruizhe Deng, Sumetha Loganathan, <strong>Qiong Zhang</strong>, Bibhas Chakraborty</div>
+    <div class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em>, 2027</div>
+    
+    <div class="pub-links">
+      <a class="pub-link-badge" href="https://openreview.net/forum?id=DOImDIPjJh">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2605.10137">arXiv</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{tan2027pfnts,
+  title     = {{PFN-TS}: Thompson Sampling for Contextual Bandits via Prior-Data Fitted Networks},
+  author    = {Tan, Yan Shuo and Ng, Kenyon and Deng, Ruizhe and Loganathan, Sumetha and Zhang, Qiong and Chakraborty, Bibhas},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=DOImDIPjJh}
+}
+</pre></details>
+    </div>
+    
+  </div>
+</li>
+
+<li class="pub-item" data-topics="tabular-models">
+  <span class="pub-num">5</span>
+  <div class="pub-body">
+    <div class="pub-title">
+      <a href="https://neurips.cc/virtual/2026/poster/150101">TabClustPFN: A prior-data fitted network for tabular data clustering</a>
       
     </div>
     <div class="pub-authors">Tianqi Zhao<sup>🎓</sup>, Guanyang Wang, Yan Shuo Tan, <strong>Qiong Zhang</strong><sup>📧</sup></div>
     <div class="pub-venue"><em>Neural Information Processing Systems (NeurIPS)</em>, 2026</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://arxiv.org/abs/2601.21656">arXiv</a><a class="pub-link-badge" href="https://github.com/Tianqi-Zhao/TabClustPFN">Code</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{zhao2026tabclustpfn,
+      <a class="pub-link-badge" href="https://neurips.cc/virtual/2026/poster/150101">NeurIPS</a><a class="pub-link-badge" href="https://arxiv.org/abs/2601.21656">arXiv</a><a class="pub-link-badge" href="https://github.com/Tianqi-Zhao/TabClustPFN">Code</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{zhao2026tabclustpfn,
   title     = {TabClustPFN: A Prior-Data Fitted Network for Tabular Data Clustering},
   author    = {Zhao, Tianqi and Wang, Guanyang and Tan, Yan Shuo and Zhang, Qiong},
   booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
-  year      = {2026}
+  year      = {2026},
+  url       = {https://neurips.cc/virtual/2026/poster/150101}
 }
 </pre></details>
     </div>
@@ -147,7 +253,7 @@
 </li>
 
 <li class="pub-item" data-topics="federated-learning|empirical-likelihood">
-  <span class="pub-num">2</span>
+  <span class="pub-num">6</span>
   <div class="pub-body">
     <div class="pub-title">
       <a href="https://openreview.net/forum?id=RZT1ixYGk1">Beyond aggregation: Guiding clients in heterogeneous federated learning</a>
@@ -157,7 +263,7 @@
     <div class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em>, 2026</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://openreview.net/forum?id=RZT1ixYGk1">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2509.23049">arXiv</a><a class="pub-link-badge" href="https://github.com/zijianwang0510/FedDRM.git">Code</a><a class="pub-link-badge" href="https://iclr.cc/media/PosterPDFs/ICLR%202026/10009476.png?t=1773649698.64835">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{wang2026beyond,
+      <a class="pub-link-badge" href="https://openreview.net/forum?id=RZT1ixYGk1">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2509.23049">arXiv</a><a class="pub-link-badge" href="https://github.com/zijianwang0510/FedDRM">Code</a><a class="pub-link-badge" href="https://iclr.cc/media/PosterPDFs/ICLR%202026/10009476.png?t=1773649698.64835">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{wang2026beyond,
   title     = {Beyond Aggregation: Guiding Clients in Heterogeneous Federated Learning},
   author    = {Wang, Zijian and Zhang, Xiaofei and Zhang, Xin and Liu, Yukun and Zhang, Qiong},
   booktitle = {The Fourteenth International Conference on Learning Representations},
@@ -171,17 +277,17 @@
 </li>
 
 <li class="pub-item" data-topics="mixture-models">
-  <span class="pub-num">3</span>
+  <span class="pub-num">7</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://openreview.net/forum?id=j1QkrVjNVF">Gaussian Herding across Pens: An optimal transport perspective on global Gaussian reduction for 3DGS</a>
+      <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e79574cc3355e831cc276c845605ed72-Abstract-Conference.html">Gaussian Herding across Pens: An optimal transport perspective on global Gaussian reduction for 3DGS</a>
       <span class="pub-awards">Spotlight</span>
     </div>
     <div class="pub-authors">Tao Wang<sup>*🎓</sup>, Mengyu Li<sup>*🎓</sup>, Geduo Zeng<sup>🎓</sup>, Cheng Meng<sup>📧</sup>, <strong>Qiong Zhang</strong><sup>📧</sup></div>
     <div class="pub-venue"><em>Neural Information Processing Systems (NeurIPS)</em>, 2025</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://openreview.net/forum?id=j1QkrVjNVF">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2506.09534">arXiv</a><a class="pub-link-badge" href="https://github.com/DrunkenPoet/GHAP">Code</a><a class="pub-link-badge" href="https://neurips.cc/virtual/2025/poster/116503">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{wang2025gaussian,
+      <a class="pub-link-badge" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e79574cc3355e831cc276c845605ed72-Abstract-Conference.html">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2506.09534">arXiv</a><a class="pub-link-badge" href="https://github.com/taowang0105/GHAP">Code</a><a class="pub-link-badge" href="https://neurips.cc/virtual/2025/poster/116503">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{wang2025gaussian,
   title     = {Gaussian Herding across Pens: An Optimal Transport Perspective on Global Gaussian Reduction for 3DGS},
   author    = {Wang, Tao and Li, Mengyu and Zeng, Geduo and Meng, Cheng and Zhang, Qiong},
   booktitle = {The Thirty-ninth Annual Conference on Neural Information Processing Systems},
@@ -194,17 +300,17 @@
 </li>
 
 <li class="pub-item" data-topics="deep-learning">
-  <span class="pub-num">4</span>
+  <span class="pub-num">8</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://openreview.net/pdf?id=BkftcwIVmR">S4M: S4 for multivariate time series forecasting with missing values</a>
+      <a href="https://openreview.net/forum?id=BkftcwIVmR">S4M: S4 for multivariate time series forecasting with missing values</a>
       
     </div>
     <div class="pub-authors">Jing Peng<sup>🎓</sup>, Meiqi Yang, <strong>Qiong Zhang</strong><sup>📧</sup>, Xiaoxiao Li</div>
     <div class="pub-venue"><em>International Conference on Learning Representations (ICLR)</em>, 2025</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://openreview.net/pdf?id=BkftcwIVmR">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2503.00900">arXiv</a><a class="pub-link-badge" href="https://github.com/WINTERWEEL/S4M">Code</a><a class="pub-link-badge" href="https://iclr.cc/virtual/2025/poster/30554">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{peng2025s4m,
+      <a class="pub-link-badge" href="https://openreview.net/forum?id=BkftcwIVmR">Paper</a><a class="pub-link-badge" href="https://arxiv.org/abs/2503.00900">arXiv</a><a class="pub-link-badge" href="https://github.com/WINTERWEEL/S4M">Code</a><a class="pub-link-badge" href="https://iclr.cc/virtual/2025/poster/30554">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{peng2025s4m,
   title     = {S4M: S4 for Multivariate Time Series Forecasting with Missing Values},
   author    = {Peng, Jing and Yang, Meiqi and Zhang, Qiong and Li, Xiaoxiao},
   booktitle = {The Thirteenth International Conference on Learning Representations},
@@ -218,17 +324,17 @@
 </li>
 
 <li class="pub-item" data-topics="mixture-models|federated-learning">
-  <span class="pub-num">5</span>
+  <span class="pub-num">9</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://avestia.com/ICSTA2021_Proceedings/files/paper/ICSTA_135.pdf">Robustness of Gaussian mixture reduction for split-and-conquer learning of finite Gaussian mixtures</a>
+      <a href="https://doi.org/10.11159/icsta21.135">Robustness of Gaussian mixture reduction for split-and-conquer learning of finite Gaussian mixtures</a>
       
     </div>
     <div class="pub-authors"><strong>Qiong Zhang</strong>, Jiahua Chen</div>
     <div class="pub-venue"><em>International Conference on Statistics: Theory and Applications (ICSTA)</em>, 2021</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://avestia.com/ICSTA2021_Proceedings/files/paper/ICSTA_135.pdf">Proceedings</a><a class="pub-link-badge" href="https://drive.google.com/file/d/19nYggKC5ksYIdRyiZkf9SBf5UtVUFWBb/view?usp=sharing">Talk</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{zhang2021robustness,
+      <a class="pub-link-badge" href="https://doi.org/10.11159/icsta21.135">Proceedings</a><a class="pub-link-badge" href="https://drive.google.com/file/d/19nYggKC5ksYIdRyiZkf9SBf5UtVUFWBb/view?usp=sharing">Talk</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{zhang2021robustness,
   title     = {Robustness of Gaussian Mixture Reduction for Split-and-Conquer Learning of Finite Gaussian Mixtures},
   author    = {Zhang, Qiong and Chen, Jiahua},
   booktitle = {Proceedings of the 3rd International Conference on Statistics: Theory and Applications (ICSTA'21)},
@@ -241,17 +347,17 @@
 </li>
 
 <li class="pub-item" data-topics="deep-learning|computer-vision">
-  <span class="pub-num">6</span>
+  <span class="pub-num">10</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://openaccess.thecvf.com/content/ICCV2021/papers/Liang_Boosting_the_Generalization_Capability_in_Cross-Domain_Few-Shot_Learning_via_Noise-Enhanced_ICCV_2021_paper.pdf">Boosting the generalization capability in cross-domain few-shot learning via noise-enhanced supervised autoencoder</a>
+      <a href="https://doi.org/10.1109/ICCV48922.2021.00929">Boosting the generalization capability in cross-domain few-shot learning via noise-enhanced supervised autoencoder</a>
       
     </div>
     <div class="pub-authors">Hanwen Liang<sup>*</sup>, <strong>Qiong Zhang</strong><sup>*</sup>, Peng Dai, Juwei Lu</div>
     <div class="pub-venue"><em>International Conference on Computer Vision (ICCV)</em>, 2021</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://openaccess.thecvf.com/content/ICCV2021/papers/Liang_Boosting_the_Generalization_Capability_in_Cross-Domain_Few-Shot_Learning_via_Noise-Enhanced_ICCV_2021_paper.pdf">Proceedings</a><a class="pub-link-badge" href="https://arxiv.org/abs/2108.05028">arXiv</a><a class="pub-link-badge" href="/assets/files/poster/ICCV_2021.pdf">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{liang2021boosting,
+      <a class="pub-link-badge" href="https://doi.org/10.1109/ICCV48922.2021.00929">Proceedings</a><a class="pub-link-badge" href="https://arxiv.org/abs/2108.05028">arXiv</a><a class="pub-link-badge" href="/assets/files/poster/ICCV_2021.pdf">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{liang2021boosting,
   title     = {Boosting the Generalization Capability in Cross-Domain Few-shot Learning via Noise-enhanced Supervised Autoencoder},
   author    = {Liang, Hanwen and Zhang, Qiong and Dai, Peng and Lu, Juwei},
   booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
@@ -265,17 +371,17 @@
 </li>
 
 <li class="pub-item" data-topics="deep-learning|computer-vision">
-  <span class="pub-num">7</span>
+  <span class="pub-num">11</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://link.springer.com/chapter/10.1007/978-3-030-93046-2_56">Classification beats regression: Counting of cells from greyscale microscopic images based on annotation-free training samples</a>
+      <a href="https://doi.org/10.1007/978-3-030-93046-2_56">Classification beats regression: Counting of cells from greyscale microscopic images based on annotation-free training samples</a>
       
     </div>
     <div class="pub-authors">Xin Ding<sup>*</sup>, <strong>Qiong Zhang</strong><sup>*</sup>, William J Welch</div>
     <div class="pub-venue"><em>CAAI International Conference on Artificial Intelligence</em>, 2021</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://link.springer.com/chapter/10.1007/978-3-030-93046-2_56">Proceedings</a><a class="pub-link-badge" href="https://arxiv.org/abs/2010.14782">arXiv</a><a class="pub-link-badge" href="https://github.com/UBCDingXin/CellCount_TinyBBBC005">Code</a><a class="pub-link-badge" href="/assets/files/poster/CICAI_2021.pdf">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{ding2021classification,
+      <a class="pub-link-badge" href="https://doi.org/10.1007/978-3-030-93046-2_56">Proceedings</a><a class="pub-link-badge" href="https://arxiv.org/abs/2010.14782">arXiv</a><a class="pub-link-badge" href="https://github.com/UBCDingXin/CellCount_TinyBBBC005">Code</a><a class="pub-link-badge" href="/assets/files/poster/CICAI_2021.pdf">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{ding2021classification,
   title        = {Classification Beats Regression: Counting of Cells from Greyscale Microscopic Images Based on Annotation-Free Training Samples},
   author       = {Ding, Xin and Zhang, Qiong and Welch, William J},
   booktitle    = {CAAI International Conference on Artificial Intelligence},
@@ -290,17 +396,17 @@
 </li>
 
 <li class="pub-item" data-topics="deep-learning|computer-vision">
-  <span class="pub-num">8</span>
+  <span class="pub-num">12</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=8354132">Generating handwritten Chinese characters using CycleGAN</a>
+      <a href="https://doi.org/10.1109/WACV.2018.00028">Generating handwritten Chinese characters using CycleGAN</a>
       
     </div>
     <div class="pub-authors">Bo Chang<sup>*</sup>, <strong>Qiong Zhang</strong><sup>*</sup>, Shenyi Pan, Lili Meng</div>
     <div class="pub-venue"><em>IEEE Winter Conference on Applications of Computer Vision (WACV)</em>, 2018</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=8354132">Proceedings</a><a class="pub-link-badge" href="https://arxiv.org/abs/1801.08624">arXiv</a><a class="pub-link-badge" href="https://github.com/changebo/HCCG-CycleGAN">Code</a><a class="pub-link-badge" href="https://www.youtube.com/watch?v=WksQoQp3ZoE">Talk</a><a class="pub-link-badge" href="/assets/files/poster/WACV_2018.pdf">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{chang2018generating,
+      <a class="pub-link-badge" href="https://doi.org/10.1109/WACV.2018.00028">Proceedings</a><a class="pub-link-badge" href="https://arxiv.org/abs/1801.08624">arXiv</a><a class="pub-link-badge" href="https://github.com/changebo/HCCG-CycleGAN">Code</a><a class="pub-link-badge" href="https://www.youtube.com/watch?v=WksQoQp3ZoE">Talk</a><a class="pub-link-badge" href="/assets/files/poster/WACV_2018.pdf">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@inproceedings{chang2018generating,
   title        = {Generating Handwritten Chinese Characters Using CycleGAN},
   author       = {Chang, Bo and Zhang, Qiong and Pan, Shenyi and Meng, Lili},
   booktitle    = {2018 IEEE Winter Conference on Applications of Computer Vision (WACV)},
@@ -321,24 +427,48 @@
 <div class="pub-section" tabindex="0" role="region" aria-label="Journal Publications">
 <ul class="pub-list">
 
-<li class="pub-item" data-topics="federated-learning">
+<li class="pub-item" data-topics="tabular-models">
   <span class="pub-num">1</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://ieeexplore.ieee.org/document/11493577">Forgettable federated linear learning with certified data removal</a>
+      <a href="https://doi.org/10.1080/01621459.2026.2763832">TabPFN: One model to rule them all?</a>
+      
+    </div>
+    <div class="pub-authors"><strong>Qiong Zhang</strong><sup>*</sup>, Yan Shuo Tan<sup>*</sup>, Qinglong Tian<sup>*</sup>, Pengfei Li</div>
+    <div class="pub-venue"><em>Journal of the American Statistical Association (JASA)</em>, 2026</div>
+    
+    <div class="pub-links">
+      <a class="pub-link-badge" href="https://doi.org/10.1080/01621459.2026.2763832">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2505.20003">arXiv</a><a class="pub-link-badge" href="https://github.com/qinglong-tian/tabpfn_study">Code</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{zhang2026tabpfn,
+  title   = {{TabPFN}: One model to rule them all?},
+  author  = {Zhang, Qiong and Tan, Yan Shuo and Tian, Qinglong and Li, Pengfei},
+  journal = {Journal of the American Statistical Association},
+  year    = {2026},
+  doi     = {10.1080/01621459.2026.2763832}
+}
+</pre></details>
+    </div>
+    
+  </div>
+</li>
+
+<li class="pub-item" data-topics="federated-learning">
+  <span class="pub-num">2</span>
+  <div class="pub-body">
+    <div class="pub-title">
+      <a href="https://doi.org/10.1109/TNNLS.2026.3683398">Forgettable federated linear learning with certified data unlearning</a>
       
     </div>
     <div class="pub-authors">Ruinan Jin<sup>🎓</sup>, Minghui Chen<sup>🎓</sup>, <strong>Qiong Zhang</strong><sup>📧</sup>, Xiaoxiao Li</div>
     <div class="pub-venue"><em>IEEE Transactions on Neural Networks and Learning Systems (TNNLS)</em>, 2026</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://ieeexplore.ieee.org/document/11493577">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2306.02216">arXiv</a><a class="pub-link-badge" href="https://github.com/Nanboy-Ronan/2F2L-Federated-Unlearning">Code</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{jin2024forgettable,
-  title     = {Forgettable Federated Linear Learning with Certified Data Removal},
+      <a class="pub-link-badge" href="https://doi.org/10.1109/TNNLS.2026.3683398">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2306.02216">arXiv</a><a class="pub-link-badge" href="https://github.com/Nanboy-Ronan/2F2L-Federated-Unlearning">Code</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{jin2026forgettable,
+  title     = {Forgettable Federated Linear Learning with Certified Data Unlearning},
   author    = {Jin, Ruinan and Chen, Minghui and Zhang, Qiong and Li, Xiaoxiao},
   journal   = {IEEE Transactions on Neural Networks and Learning Systems},
-  year      = {2024},
+  year      = {2026},
   publisher = {IEEE},
-  doi       = {10.1109/TNNLS.2025.3578621}
+  doi       = {10.1109/TNNLS.2026.3683398}
 }
 </pre></details>
     </div>
@@ -347,17 +477,17 @@
 </li>
 
 <li class="pub-item" data-topics="mixture-models|federated-learning">
-  <span class="pub-num">2</span>
+  <span class="pub-num">3</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://academic.oup.com/jrsssb/advance-article-abstract/doi/10.1093/jrsssb/qkag065/8656099">Byzantine-tolerant distributed learning of finite mixture models</a>
+      <a href="https://doi.org/10.1093/jrsssb/qkag065">Byzantine-tolerant distributed learning of finite mixture models</a>
       
     </div>
     <div class="pub-authors"><strong>Qiong Zhang</strong><sup>*</sup>, Yan Shuo Tan<sup>*</sup>, Jiahua Chen</div>
     <div class="pub-venue"><em>Journal of the Royal Statistical Society, Series B</em>, 2026</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://academic.oup.com/jrsssb/advance-article-abstract/doi/10.1093/jrsssb/qkag065/8656099">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2407.13980">arXiv</a><a class="pub-link-badge" href="https://github.com/SarahQiong/RobustSCGMM">Code</a><a class="pub-link-badge" href="/assets/files/slides/Byzantine.pdf">Slides</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{zhang2026byzantine,
+      <a class="pub-link-badge" href="https://doi.org/10.1093/jrsssb/qkag065">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2407.13980">arXiv</a><a class="pub-link-badge" href="https://github.com/SarahQiong/RobustSCGMM">Code</a><a class="pub-link-badge" href="/assets/files/slides/Byzantine.pdf">Slides</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{zhang2026byzantine,
   author  = {Zhang, Qiong and Tan, Yan Shuo and Chen, Jiahua},
   title   = {Byzantine-tolerant distributed learning of finite mixture models},
   journal = {Journal of the Royal Statistical Society Series B: Statistical Methodology},
@@ -374,17 +504,17 @@
 </li>
 
 <li class="pub-item" data-topics="mixture-models">
-  <span class="pub-num">3</span>
+  <span class="pub-num">4</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://ieeexplore.ieee.org/document/10275014">Gaussian mixture reduction with composite transportation divergence</a>
+      <a href="https://doi.org/10.1109/TIT.2023.3323346">Gaussian mixture reduction with composite transportation divergence</a>
       
     </div>
     <div class="pub-authors"><strong>Qiong Zhang</strong>, Archer Gong Zhang, Jiahua Chen</div>
     <div class="pub-venue"><em>IEEE Transactions on Information Theory</em>, 2024</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://ieeexplore.ieee.org/document/10275014">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2002.08410">arXiv</a><a class="pub-link-badge" href="https://github.com/SarahQiong/CTDGMR">Code</a><a class="pub-link-badge" href="/assets/files/slides/GMR.pdf">Slides</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{zhang2024gaussian,
+      <a class="pub-link-badge" href="https://doi.org/10.1109/TIT.2023.3323346">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2002.08410">arXiv</a><a class="pub-link-badge" href="https://github.com/SarahQiong/CTDGMR">Code</a><a class="pub-link-badge" href="/assets/files/slides/GMR.pdf">Slides</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{zhang2024gaussian,
   title   = {Gaussian Mixture Reduction With Composite Transportation Divergence},
   author  = {Zhang, Qiong and Zhang, Archer Gong and Chen, Jiahua},
   journal = {IEEE Transactions on Information Theory},
@@ -401,17 +531,17 @@
 </li>
 
 <li class="pub-item" data-topics="mixture-models|federated-learning">
-  <span class="pub-num">4</span>
+  <span class="pub-num">5</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://jmlr.org/papers/volume23/21-0093/21-0093.pdf">Distributed learning of finite mixture models</a>
+      <a href="https://jmlr.org/papers/v23/21-0093.html">Distributed learning of finite mixture models</a>
       
     </div>
     <div class="pub-authors"><strong>Qiong Zhang</strong>, Jiahua Chen</div>
     <div class="pub-venue"><em>Journal of Machine Learning Research</em>, 2022</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://jmlr.org/papers/volume23/21-0093/21-0093.pdf">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2010.10412">arXiv</a><a class="pub-link-badge" href="https://github.com/SarahQiong/SCGMM">Code</a><a class="pub-link-badge" href="https://drive.google.com/file/d/1hEelP7Ac84IhRx8rQe0wSum4AKFd4QnY/view?usp=sharing">Talk</a><a class="pub-link-badge" href="/assets/files/poster/NeurIPS_2022.pdf">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{zhang2022distributed,
+      <a class="pub-link-badge" href="https://jmlr.org/papers/v23/21-0093.html">Journal</a><a class="pub-link-badge" href="https://arxiv.org/abs/2010.10412">arXiv</a><a class="pub-link-badge" href="https://github.com/SarahQiong/SCGMM">Code</a><a class="pub-link-badge" href="https://drive.google.com/file/d/1hEelP7Ac84IhRx8rQe0wSum4AKFd4QnY/view?usp=sharing">Talk</a><a class="pub-link-badge" href="/assets/files/poster/NeurIPS_2022.pdf">Poster</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{zhang2022distributed,
   title   = {Distributed Learning of Finite Gaussian Mixtures},
   author  = {Zhang, Qiong and Chen, Jiahua},
   journal = {Journal of Machine Learning Research},
@@ -419,7 +549,7 @@
   volume  = {23},
   number  = {1},
   pages   = {4265--4304},
-  url     = {http://jmlr.org/papers/v23/21-0093.html}
+  url     = {https://jmlr.org/papers/v23/21-0093.html}
 }
 </pre></details>
     </div>
@@ -428,17 +558,17 @@
 </li>
 
 <li class="pub-item" data-topics="mixture-models">
-  <span class="pub-num">5</span>
+  <span class="pub-num">6</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://link.springer.com/chapter/10.1007/978-3-031-08329-7_4">Minimum Wasserstein distance estimator under finite location-scale mixtures</a>
+      <a href="https://doi.org/10.1007/978-3-031-08329-7_4">Minimum Wasserstein distance estimator under finite location-scale mixtures</a>
       
     </div>
     <div class="pub-authors"><strong>Qiong Zhang</strong>, Jiahua Chen</div>
     <div class="pub-venue"><em>Advances and Innovations in Statistics and Data Science</em>, Springer, 2022</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://link.springer.com/chapter/10.1007/978-3-031-08329-7_4">Chapter</a><a class="pub-link-badge" href="https://arxiv.org/abs/2107.01323">arXiv</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@incollection{zhang2022minimum,
+      <a class="pub-link-badge" href="https://doi.org/10.1007/978-3-031-08329-7_4">Chapter</a><a class="pub-link-badge" href="https://arxiv.org/abs/2107.01323">arXiv</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@incollection{zhang2022minimum,
   title     = {Minimum Wasserstein distance estimator under finite location-scale mixtures},
   author    = {Zhang, Qiong and Chen, Jiahua},
   booktitle = {Advances and Innovations in Statistics and Data Science},
@@ -453,17 +583,17 @@
 </li>
 
 <li class="pub-item" data-topics="empirical-likelihood">
-  <span class="pub-num">6</span>
+  <span class="pub-num">7</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://presidencia.gva.es/documents/166658342/168130165/Ejemplar+45-01/fb04aeb3-9ea6-441f-a15c-bc65e857d689#page=87">Small area quantile estimation via spline regression and empirical likelihood</a>
+      <a href="https://www150.statcan.gc.ca/n1/pub/12-001-x/2019001/article/00008-eng.htm">Small area quantile estimation via spline regression and empirical likelihood</a>
       
     </div>
     <div class="pub-authors">Zhanshou Chen, Jiahua Chen, <strong>Qiong Zhang</strong></div>
     <div class="pub-venue"><em>Survey Methodology</em>, 2019</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://presidencia.gva.es/documents/166658342/168130165/Ejemplar+45-01/fb04aeb3-9ea6-441f-a15c-bc65e857d689#page=87">Journal</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{chen2019small,
+      <a class="pub-link-badge" href="https://www150.statcan.gc.ca/n1/pub/12-001-x/2019001/article/00008-eng.htm">Journal</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{chen2019small,
   title   = {Small area quantile estimation via spline regression and empirical likelihood},
   author  = {Chen, Zhanshou and Chen, Jiahua and Zhang, Qiong},
   journal = {Survey Methodology},
@@ -479,17 +609,17 @@
 </li>
 
 <li class="pub-item" data-topics="applications">
-  <span class="pub-num">7</span>
+  <span class="pub-num">8</span>
   <div class="pub-body">
     <div class="pub-title">
-      <a href="https://www.sciencedirect.com/science/article/pii/S1529943018311045">Highlighting discrepancies in walking prediction accuracy for patients with traumatic spinal cord injury</a>
+      <a href="https://doi.org/10.1016/j.spinee.2018.08.016">Highlighting discrepancies in walking prediction accuracy for patients with traumatic spinal cord injury</a>
       
     </div>
     <div class="pub-authors">Philippe Phan, Brandon Budhram, <strong>Qiong Zhang</strong>, Carly S Rivers, Vanessa K Noonan, et al.</div>
     <div class="pub-venue"><em>The Spine Journal</em>, 2019</div>
     
     <div class="pub-links">
-      <a class="pub-link-badge" href="https://www.sciencedirect.com/science/article/pii/S1529943018311045">Journal</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{phan2019highlighting,
+      <a class="pub-link-badge" href="https://doi.org/10.1016/j.spinee.2018.08.016">Journal</a><details class="bibtex-details"><summary>BibTeX</summary><pre class="bibtex-pre">@article{phan2019highlighting,
   title     = {Highlighting discrepancies in walking prediction accuracy for patients with traumatic spinal cord injury},
   author    = {Phan, Philippe and Budhram, Brandon and Zhang, Qiong and Rivers, Carly S and Noonan, Vanessa K and Plashkes, Tova and Wai, Eugene K and Paquet, J{\'e}r{\^o}me and Roffey, Darren M and Tsai, Eve and others},
   journal   = {The Spine Journal},
@@ -560,24 +690,8 @@
   </div>
 </li>
 
-<li class="pub-item" data-topics="tabular-models">
-  <span class="pub-num">4</span>
-  <div class="pub-body">
-    <div class="pub-title">
-      <a href="https://arxiv.org/abs/2609.36883">Architecture alignment with sparse priors in tabular foundation models</a>
-    </div>
-    <div class="pub-authors">Tianqi Zhao<sup>*🎓</sup>, Tianyi Zhuang<sup>*🎓</sup>, Shuo Duan<sup>*🎓</sup>, Guanyang Wang, Yan Shuo Tan<sup>📧</sup>, <strong>Qiong Zhang</strong><sup>📧</sup></div>
-    <div class="pub-venue">Preprint, 2026</div>
-    
-    <div class="pub-links">
-      <a class="pub-link-badge" href="https://arxiv.org/abs/2609.36883">arXiv</a>
-    </div>
-    
-  </div>
-</li>
-
 <li class="pub-item" data-topics="mixture-models|federated-learning">
-  <span class="pub-num">5</span>
+  <span class="pub-num">4</span>
   <div class="pub-body">
     <div class="pub-title">
       <a href="https://arxiv.org/abs/2609.11309">Byzantine-tolerant distributed learning of finite mixture models under partial corruptions</a>
@@ -592,24 +706,8 @@
   </div>
 </li>
 
-<li class="pub-item" data-topics="federated-learning|mixture-models">
-  <span class="pub-num">6</span>
-  <div class="pub-body">
-    <div class="pub-title">
-      <a href="https://arxiv.org/abs/2607.04085">FedSPM: Routing-enabled federated learning under dual heterogeneity via semiparametric mixture</a>
-    </div>
-    <div class="pub-authors">Zijian Wang<sup>🎓</sup>, Pengfei Li, Guangyu Yang<sup>📧</sup>, <strong>Qiong Zhang</strong><sup>📧</sup></div>
-    <div class="pub-venue">Preprint, 2026</div>
-    
-    <div class="pub-links">
-      <a class="pub-link-badge" href="https://arxiv.org/abs/2607.04085">arXiv</a>
-    </div>
-    
-  </div>
-</li>
-
 <li class="pub-item" data-topics="empirical-likelihood">
-  <span class="pub-num">7</span>
+  <span class="pub-num">5</span>
   <div class="pub-body">
     <div class="pub-title">
       <a href="https://arxiv.org/abs/2603.21623">Neyman-Pearson multiclass classification under label noise</a>
@@ -624,24 +722,8 @@
   </div>
 </li>
 
-<li class="pub-item" data-topics="tabular-models">
-  <span class="pub-num">8</span>
-  <div class="pub-body">
-    <div class="pub-title">
-      <a href="https://arxiv.org/abs/2605.10137">PFN-TS: Thompson Sampling for contextual bandits via prior-data fitted networks</a>
-    </div>
-    <div class="pub-authors">Yan Shuo Tan, Kenyon Ng, Ruizhe Deng, Sumetha Loganathan, <strong>Qiong Zhang</strong>, Bibhas Chakraborty</div>
-    <div class="pub-venue">Preprint, 2026</div>
-    
-    <div class="pub-links">
-      <a class="pub-link-badge" href="https://arxiv.org/abs/2605.10137">arXiv</a>
-    </div>
-    
-  </div>
-</li>
-
 <li class="pub-item" data-topics="mixture-models">
-  <span class="pub-num">9</span>
+  <span class="pub-num">6</span>
   <div class="pub-body">
     <div class="pub-title">
       <a href="https://arxiv.org/abs/2601.07282">Minimum Wasserstein distance estimator under covariate shift: closed form and super-efficiency</a>
@@ -657,7 +739,7 @@
 </li>
 
 <li class="pub-item" data-topics="deep-learning|computer-vision">
-  <span class="pub-num">10</span>
+  <span class="pub-num">7</span>
   <div class="pub-body">
     <div class="pub-title">
       <a href="https://arxiv.org/abs/2506.18140">Reference image-guided comparative vision-language models for medical diagnosis</a>
@@ -672,24 +754,8 @@
   </div>
 </li>
 
-<li class="pub-item" data-topics="tabular-models">
-  <span class="pub-num">11</span>
-  <div class="pub-body">
-    <div class="pub-title">
-      <a href="https://arxiv.org/abs/2505.20003">TabPFN: One model to rule them all?</a>
-    </div>
-    <div class="pub-authors"><strong>Qiong Zhang</strong><sup>*</sup>, Yan Shuo Tan<sup>*</sup>, Qinglong Tian<sup>*</sup>, Pengfei Li</div>
-    <div class="pub-venue">Minor revision at <em>JASA</em></div>
-    
-    <div class="pub-links">
-      <a class="pub-link-badge" href="https://arxiv.org/abs/2505.20003">arXiv</a><a class="pub-link-badge" href="https://github.com/qinglong-tian/tabpfn_study">Code</a>
-    </div>
-    
-  </div>
-</li>
-
 <li class="pub-item" data-topics="federated-learning">
-  <span class="pub-num">12</span>
+  <span class="pub-num">8</span>
   <div class="pub-body">
     <div class="pub-title">
       <a href="https://arxiv.org/abs/2210.02042">FedMT: Federated learning with mixed-type labels</a>
@@ -744,7 +810,7 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>Qiong Zhang | 张琼 &middot; Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI</p>
+    <p>Qiong Zhang | 张琼 &middot; Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction</p>
   </div>
 </footer>
 

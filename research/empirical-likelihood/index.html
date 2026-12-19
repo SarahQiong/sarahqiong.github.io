@@ -3,24 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Research: Empirical Likelihood in Modern AI — Qiong Zhang | 张琼</title>
-  <link rel="stylesheet" href="/assets/css/style.css?v=1792476116">
+  <title>Heterogeneous and Federated Learning — Qiong Zhang | 张琼</title>
+  <script>
+    (function () {
+      var system = window.matchMedia('(prefers-color-scheme: dark)');
+      var preference;
+      try { preference = localStorage.getItem('theme'); } catch (e) {}
+
+      function applyTheme() {
+        var manual = preference === 'dark' || preference === 'light';
+        var dark = manual ? preference === 'dark' : system.matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        }
+      }
+
+      applyTheme();
+      system.addEventListener('change', applyTheme);
+      document.addEventListener('DOMContentLoaded', function () {
+        var button = document.getElementById('theme-toggle');
+        applyTheme();
+        button.addEventListener('click', function () {
+          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          applyTheme();
+          try { localStorage.setItem('theme', preference); } catch (e) {}
+        });
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797688350">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
   <!-- Begin Jekyll SEO tag v2.9.0 -->
-<title>Research: Empirical Likelihood in Modern AI | Qiong Zhang 张琼</title>
+<title>Heterogeneous and Federated Learning | Qiong Zhang 张琼</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="Research: Empirical Likelihood in Modern AI" />
+<meta property="og:title" content="Heterogeneous and Federated Learning" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
-<meta name="twitter:description" property="og:description" content="Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI" />
+<meta name="description" content="Using empirical likelihood and mixture models to guide collaboration across populations and learn from noisy labels." />
+<meta name="twitter:description" property="og:description" content="Using empirical likelihood and mixture models to guide collaboration across populations and learn from noisy labels." />
 <link rel="canonical" href="https://sarahqiong.github.io/research/empirical-likelihood/" />
 <meta property="og:url" content="https://sarahqiong.github.io/research/empirical-likelihood/" />
 <meta property="og:site_name" content="Qiong Zhang 张琼" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Research: Empirical Likelihood in Modern AI" />
+<meta name="twitter:title" content="Heterogeneous and Federated Learning" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","description":"Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI","headline":"Research: Empirical Likelihood in Modern AI","url":"https://sarahqiong.github.io/research/empirical-likelihood/"}</script>
+{"@context":"https://schema.org","@type":"WebPage","description":"Using empirical likelihood and mixture models to guide collaboration across populations and learn from noisy labels.","headline":"Heterogeneous and Federated Learning","url":"https://sarahqiong.github.io/research/empirical-likelihood/"}</script>
 <!-- End Jekyll SEO tag -->
 
 </head>
@@ -64,50 +95,34 @@
       
         <a href="/assets/cv.pdf" class="cv-link">CV</a>
       
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">☀️</button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+          </g>
+        </svg>
+      </button>
     </nav>
   </div>
 </header>
 
-<script>
-(function() {
-  var stored = localStorage.getItem('theme');
-  var html = document.documentElement;
-  if (stored === 'dark') {
-    html.setAttribute('data-theme', 'dark');
-  } else if (stored === 'light') {
-    html.setAttribute('data-theme', 'light');
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var btn = document.getElementById('theme-toggle');
-    function updateIcon() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      btn.textContent = isDark ? '☀️' : '🌙';
-    }
-    updateIcon();
-    btn.addEventListener('click', function() {
-      var theme = html.getAttribute('data-theme');
-      var isDark = theme === 'dark' || (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      var next = isDark ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      updateIcon();
-    });
-  });
-})();
-</script>
-
 <main class="container page-content">
   <p><a href="/research/">← Back to Research</a></p>
 
-<h1 id="empirical-likelihood-in-modern-ai">Empirical Likelihood in Modern AI</h1>
+<h1 id="heterogeneous-and-federated-learning">Heterogeneous and Federated Learning</h1>
+
+<p class="research-context">Two hospitals may see very different groups of patients.
+For a new patient, can we learn which hospital’s model is likely to give the better prediction, even when the hospitals keep their data separate?</p>
+
+<h2 id="a-statistical-language-for-heterogeneity">A statistical language for heterogeneity</h2>
 
 <p>Empirical likelihood (EL) is a classical nonparametric framework enabling likelihood-based inference — confidence intervals, likelihood ratio tests — without parametric assumptions.
 It was later reinterpreted as a way to integrate data across heterogeneous populations via density ratio modeling: a baseline distribution is modeled nonparametrically and related to each population’s distribution via multiplicative tilts.</p>
 
-<p>My research <strong>modernizes EL for AI and machine learning</strong>, leveraging neural networks to enrich density ratio modeling while using EL to inspire new algorithmic paradigms.</p>
+<p>My research uses EL, mixture structure, and density-ratio modeling to build learning systems that exploit heterogeneity rather than merely average across it.
+Neural networks enrich the models, while statistical structure supplies identifiability, interpretability, and new modes of collaboration.</p>
 
 <hr />
 
@@ -127,14 +142,14 @@ The resulting loss decomposes naturally into two cross-entropy terms:</p>
 
 <p>Beyond more efficient data pooling, our approach proposes a paradigm shift: <strong>the central server acts as an intelligent router</strong>, directing new tasks to the client most specialized for them — transforming client diversity from a challenge into an asset.</p>
 
-<div style="text-align:center; margin:1.5rem 0;">
-  <img src="/assets/images/FedDRM-mainfig.jpg" alt="FL server as intelligent router" style="width:280px; border-radius:4px; border:1px solid #ddd;" />
-  <p style="font-size:0.82rem; color:#555; margin-top:0.4rem;">
+<figure class="research-figure">
+  <img src="/assets/images/FedDRM-mainfig.jpg" alt="FL server as intelligent router" width="280" />
+  <figcaption>
     <strong>Figure 1:</strong> The FL server as an intelligent router — directing queries to the most specialized client.
-  </p>
-</div>
+  </figcaption>
+</figure>
 
-<p><strong>FedSPM</strong> (Wang, Li, et al., 2026) extends this framework to <strong>dual heterogeneity</strong> — differences not only between clients but also within each client’s own data, such as disease subtypes at a single hospital — by modeling each client as a semiparametric mixture of latent components fitted with a federated EM algorithm, which improves both routing and prediction.</p>
+<p><strong>FedSPM</strong> (Wang, Li, et al., 2027) extends this framework to <strong>dual heterogeneity</strong> — differences not only between clients but also within each client’s own data, such as disease subtypes at a single hospital — by modeling each client as a semiparametric mixture of latent components fitted with a federated EM algorithm, which improves both routing and prediction.</p>
 
 <p>We also take this idea to the <strong>decentralized</strong> setting, where there is no central server to do the routing: clients instead learn to <strong>refer</strong> queries to one another, collaborating at inference time (Ma et al., 2026).</p>
 
@@ -145,11 +160,12 @@ The resulting loss decomposes naturally into two cross-entropy terms:</p>
     <p>Wang, Z., Zhang, X., Zhang, X., Liu, Y., and Zhang, Q. (2026). Beyond Aggregation: Guiding Clients in Heterogeneous Federated Learning. <em>ICLR 2026</em>.
 [<a href="https://openreview.net/forum?id=RZT1ixYGk1">Paper</a>]
 [<a href="https://arxiv.org/abs/2509.23049">arXiv</a>]
-[<a href="https://github.com/zijianwang0510/FedDRM.git">Code</a>]
+[<a href="https://github.com/zijianwang0510/FedDRM">Code</a>]
 [<a href="https://iclr.cc/media/PosterPDFs/ICLR%202026/10009476.png?t=1773649698.64835">Poster</a>]</p>
   </li>
   <li>
-    <p>Wang, Z., Li, P., Yang, G., and Zhang, Q. (2026). FedSPM: Routing-Enabled Federated Learning under Dual Heterogeneity via Semiparametric Mixture. <em>Preprint</em>.
+    <p>Wang, Z., Li, P., Yang, G., and Zhang, Q. (2027). FedSPM: Routing-Enabled Federated Learning under Dual Heterogeneity via Semiparametric Mixture. <em>ICLR 2027</em>.
+[<a href="https://openreview.net/forum?id=CujR1jaoeS">Paper</a>]
 [<a href="https://arxiv.org/abs/2607.04085">arXiv</a>]</p>
   </li>
   <li>
@@ -188,7 +204,7 @@ To our knowledge, this identifiability result is new in this setting.</p>
 
 <footer class="site-footer">
   <div class="container">
-    <p>Qiong Zhang | 张琼 &middot; Assistant Professor, Division of Computing and Mathematical Sciences, MBZUAI</p>
+    <p>Qiong Zhang | 张琼 &middot; Research in tabular foundation models, heterogeneous and distributed learning, and mixture reduction</p>
   </div>
 </footer>
 
